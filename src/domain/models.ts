@@ -56,7 +56,8 @@ export const ProductSchema = z.object({
     })
   ),
   aliases: z.array(z.string()).default([]),
-  match_signature: MatchSignatureSchema.default({ include: [], exclude: [] }),
+  // 用函式給預設值：直接給物件時，zod 4 會讓各品項共用同一組 include/exclude 陣列
+  match_signature: MatchSignatureSchema.default(() => ({ include: [], exclude: [] })),
   seen_count: z.number().int().nonnegative().default(0),
   notes: z.string().optional(),
 });
@@ -258,8 +259,9 @@ export const OrderChangeSchema = z.object({
   fields: z.record(
     z.string(),
     z.object({
-      from: z.unknown(),
-      to: z.unknown(),
+      // optional：值是 undefined 時 JSON 會丟掉 key，zod 4 不加會驗不過
+      from: z.unknown().optional(),
+      to: z.unknown().optional(),
     })
   ),
   resolved: z.enum(["accepted", "rejected", "reprint_needed"]).nullable().default(null),
