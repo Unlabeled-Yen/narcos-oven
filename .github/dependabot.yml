@@ -1,0 +1,15 @@
+version: 2
+updates:
+  - package-ecosystem: npm # pnpm 專案也用 npm
+    directory: "/"
+    schedule:
+      interval: weekly # 必填欄位；下面的上限設 0，所以不會開一般版本更新
+    open-pull-requests-limit: 0 # 關掉一般版本更新，不影響安全性更新
+    groups:
+      npm-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
+        update-types: # 大版本不進群組，各自開合併申請
+          - minor
+          - patch
